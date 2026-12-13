@@ -92,7 +92,7 @@
 
     <style name="ImageConnect">
         <item name="android:scaleType">centerInside</item>
-        <item name="android:src">@drawable/no_connection_day</item>
+        <item name="android:src">@drawable/no_connection</item>
     </style>
 
     <style name="TextViewConnectionText" parent="Widget.MaterialComponents.TextView">
