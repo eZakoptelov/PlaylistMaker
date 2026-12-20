@@ -39,6 +39,10 @@ class SettingsViewModel(
         }
     }
 
+    fun onActionHandled() {
+        loadState()
+    }
+
     fun toggleTheme(isDark: Boolean) {
         settingsUseCase.setDarkTheme(isDark)
         _state.value = SettingsUiState.Content(isDark)

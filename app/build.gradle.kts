@@ -1,8 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
     id("kotlin-parcelize")
-    id("androidx.navigation.safeargs.kotlin") version "2.8.8"
     alias(libs.plugins.ksp)
 }
 
@@ -35,20 +35,30 @@ android {
     }
 
     buildFeatures {
-        viewBinding = true
+        compose = true
     }
 }
 
 
 
 dependencies {
+    // Jetpack Compose
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.runtime.livedata)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.navigation.compose)
+
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.media3.extractor)
     implementation(libs.material)
     implementation(libs.play.services.maps)
     implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.preference.ktx)
     implementation(libs.play.services.maps3d)
 
@@ -56,8 +66,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    // Генератор Safe Args под KSP — обязательно
-    ksp(libs.androidx.navigation.safe.args.generator)
 
     // Retrofit + Gson
     implementation(libs.retrofit)
@@ -72,12 +80,7 @@ dependencies {
     implementation(libs.koin.core)
     implementation(libs.koin.android)
 
-    // Navigation
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
 
-    // Fragment и Core
-    implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.core.ktx)
 
     // Корутины
